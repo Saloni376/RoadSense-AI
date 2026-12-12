@@ -89,10 +89,10 @@ if uploaded_file is not None:
 
         for cnt in contours:
             area = cv2.contourArea(cnt)
-            if 400 < area < (w * h * 0.04):
+            if 150 < area < (w * h * 0.25):
                 rx, ry, rw, rh = cv2.boundingRect(cnt)
                 aspect_ratio = rw / float(rh + 1e-5)
-                if 0.6 <= aspect_ratio <= 3.5:
+                if 0.3 <= aspect_ratio <= 6.0:
                     anomaly_count += 1
                     cv2.rectangle(annotated_img, (rx, ry + roi_y_start), (rx + rw, ry + rh + roi_y_start), (0, 0, 255), 2)
                     cv2.putText(annotated_img, "Surface Anomaly", (rx, ry + roi_y_start - 5),
